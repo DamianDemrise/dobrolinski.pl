@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { videoSchema } from '../cms/derive'
+import { postSchema, videoSchema } from '../cms/derive'
+import { paragraphs, polishDate, postHeader, postSummaries } from '../cms/posts'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { personSchema, publishedContent, siteContent } from '../app/content/site'
@@ -24,7 +25,7 @@ describe('site content', () => {
   it('has every film and photo it points to', () => {
     const blocks = [...home.blocks, ...film.blocks].map(block => block.props as unknown as Partial<FilmMedia & FilmPlayerProps>)
     const files = blocks.flatMap(props => [props.video, props.videoMobile, props.poster?.src, ...(props.chapters ?? []).map(chapter => chapter.image?.src)]).filter(Boolean) as string[]
-    expect(files.length).toBeGreaterThan(15)
+    expect(files.length).toBeGreaterThan(8)
     for (const file of files) expect(statSync(inPublic(file)).size, file).toBeGreaterThan(1000)
   })
 
@@ -35,6 +36,26 @@ describe('site content', () => {
     const { items } = home.blocks.find(block => block.type === 'country-list')!.props as unknown as CountryListProps
     for (const href of [...scenes, ...items.map(item => item.href).filter(Boolean)]) expect(targets).toContain(href)
     expect(chapters.map(chapter => chapter.start)).toEqual([0, 6, 12, 18, 24])
+  })
+
+  it('lists posts from the newest, with existing photos and structured data', () => {
+    const posts = postSummaries(publishedContent.pages)
+    expect(posts.map(post => post.path)).toEqual(['/ha-giang', '/khao-sok', '/tramwaj-w-hongkongu'])
+    for (const post of posts) {
+      const page = publishedContent.pages[post.path.slice(1)]!
+      expect(statSync(inPublic(post.cover!.src)).size).toBeGreaterThan(1000)
+      expect(statSync(inPublic(new URL(page.seo.ogImage!).pathname)).size).toBeGreaterThan(1000)
+      expect(postSchema(postHeader(page)!, page.seo)).toMatchObject({ '@type': 'BlogPosting', 'datePublished': post.date, 'mainEntityOfPage': page.seo.canonical })
+    }
+    const older = structuredClone(publishedContent.pages['khao-sok']!)
+    older.blocks.find(block => block.type === 'post-header')!.props.date = '2027-01-02'
+    expect(postSummaries({ ...publishedContent.pages, 'khao-sok': older })[0]!.path).toBe('/khao-sok')
+  })
+
+  it('formats dates and paragraphs', () => {
+    expect(polishDate('2026-12-29')).toBe('29 grudnia 2026')
+    expect(polishDate('wkrótce')).toBe('wkrótce')
+    expect(paragraphs('Raz.\n\n\nDwa\ntrzy.\n')).toEqual(['Raz.', 'Dwa\ntrzy.'])
   })
 
   it('describes the film for search engines', () => {

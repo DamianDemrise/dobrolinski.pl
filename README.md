@@ -23,9 +23,10 @@ Statyczny rezultat powstaje w `.output/public`.
 ## Struktura
 
 - `app/pages/` — `/` (strona główna), `/polityka-prywatnosci`; pozostałe adresy, w tym `/w-drodze` (film), obsługuje `[...slug].vue` z treści CMS
-- `app/components/` — sceny strony głównej, film z rozdziałami, polityka
+- `app/components/` — strona główna, wpisy, film z rozdziałami, polityka
 - `app/composables/` — myśli i obszary, światło kursora, wejście sekcji, zgoda
 - `app/content/site.ts` — treści strony głównej i Schema.org
+- `public/wpisy/` — zdjęcia do wpisów
 - `public/wideo/` — filmy i klatki startowe (wideo ze znacznikami koloru bt709, bez dźwięku)
 - `public/poznaj-czlowieka.html` — przekierowanie starego adresu warsztatu na główną
 - `app/assets/css/` — baza, interfejs, ruch i responsywność
@@ -37,7 +38,7 @@ Dokładne granice modułów opisuje `MODULE_MAP.md`.
 
 ## Dostępność
 
-Gra tylko film, który jest na ekranie; wszystko zatrzymuje przycisk „Zatrzymaj” w nagłówku, a przy `prefers-reduced-motion` nic nie rusza samo. `/w-drodze#tajlandia` zaczyna film od rozdziału Tajlandia. Podgląd buildu: `npx nuxt generate`, potem `node scripts/podglad.mjs`.
+Gra tylko film, który jest na ekranie; wszystko zatrzymuje przycisk „Zatrzymaj” w nagłówku, a przy `prefers-reduced-motion` nic nie rusza samo. `/w-drodze#tajlandia` zaczyna film od rozdziału Tajlandia. Nowy wpis: w panelu „Nowa strona”, układ „Wpis”, uzupełnij i opublikuj; na głównej pojawi się sam, od najnowszej daty. Podgląd buildu: `npx nuxt generate`, potem `node scripts/podglad.mjs`.
 
 ## Publikacja
 
@@ -65,6 +66,7 @@ Wartości atrybutów:
 
 | `data-track` | `data-track-place` | Element |
 |---|---|---|
+| `post_open` | `home` | karta wpisu na głównej |
 | `film_open` | `hero`, `scene` | „Zobacz film” |
 | `instagram_click` | `home` | Instagram na końcu strony |
 | `email_click` | `home` | kliknięcie adresu e-mail |

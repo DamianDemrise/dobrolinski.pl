@@ -57,7 +57,7 @@ describe('countComponentUsages', () => {
     const components = Object.keys(site.components).map(slug => ({ id: slug, slug }))
     const usage = countComponentUsages(components, pages)
     expect(usage['back-link']!.pages.map(p => p.id)).toEqual(['polityka-prywatnosci'])
-    expect(usage['site-footer']!.pages.map(p => p.id).sort()).toEqual(['home', 'w-drodze'])
+    expect(usage['site-footer']!.pages.map(p => p.id).sort()).toEqual(['ha-giang', 'home', 'khao-sok', 'tramwaj-w-hongkongu', 'w-drodze'])
   })
 
   it('cleanExposed: tylko istniejące pola, w kolejności definicji', () => {

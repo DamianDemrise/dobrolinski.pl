@@ -21,7 +21,7 @@ import ebookDraft from '../cms-worker/drafts/na-koncu-jest-czlowiek.json'
 
 const site = published as unknown as PublishedSite
 const root = (p: string) => resolve(process.cwd(), p)
-const SLUGS = ['', 'polityka-prywatnosci', 'w-drodze']
+const SLUGS = ['', 'ha-giang', 'khao-sok', 'polityka-prywatnosci', 'tramwaj-w-hongkongu', 'w-drodze']
 
 const renderRegion = (page: PageDocument, region: string, edit?: CmsEditContext) => {
   const app = createSSRApp({
@@ -99,10 +99,10 @@ describe('CMS: block registry and renderer', () => {
 
   it('skips hidden blocks and adds visibility classes only when set', async () => {
     const page = structuredClone(site.pages['']!)
-    page.blocks.find(b => b.id === 'scene-droga')!.hidden = true
-    page.blocks.find(b => b.id === 'scene-malpa')!.visibility = { desktop: true, mobile: false }
+    page.blocks.find(b => b.id === 'intro')!.hidden = true
+    page.blocks.find(b => b.id === 'posts')!.visibility = { desktop: true, mobile: false }
     const html = await renderRegion(page, 'scenes')
-    expect(html.split('block-stub').length - 1).toBe(7)
+    expect(html.split('block-stub').length - 1).toBe(3)
     expect(html).toContain('class="block-stub cms-hide-mobile"')
     expect(html.match(/cms-hide/g)).toHaveLength(1)
 
@@ -113,10 +113,10 @@ describe('CMS: block registry and renderer', () => {
 
   it('renders hidden blocks in the editor only when it asks for them', async () => {
     const page = structuredClone(site.pages['']!)
-    page.blocks.find(b => b.id === 'scene-droga')!.hidden = true
+    page.blocks.find(b => b.id === 'intro')!.hidden = true
     const edit: CmsEditContext = { page: ref(page), site: ref(site), showHidden: ref(true) }
     const html = await renderRegion(page, 'scenes', edit)
-    expect(html.split('block-stub').length - 1).toBe(8)
+    expect(html.split('block-stub').length - 1).toBe(4)
   })
 
   it('builds head tags from the page SEO', () => {
@@ -239,7 +239,7 @@ describe('CMS: ebook „Na końcu jest człowiek” (szkic, nieopublikowany)', (
 
   it('is not published: no prerender route and the sitemap stays as before', () => {
     expect(Object.hasOwn(site.pages, 'na-koncu-jest-czlowiek')).toBe(false)
-    expect(publicRoutes(site)).toEqual(['/', '/polityka-prywatnosci', '/w-drodze'])
+    expect(publicRoutes(site)).toEqual(['/', '/polityka-prywatnosci', '/ha-giang', '/khao-sok', '/tramwaj-w-hongkongu', '/w-drodze'])
     expect(isUnpublishedRoute(site, '/na-koncu-jest-czlowiek')).toBe(true)
     expect(sitemapXml(sitemapRoutes(site))).toBe(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -250,6 +250,15 @@ describe('CMS: ebook „Na końcu jest człowiek” (szkic, nieopublikowany)', (
     <loc>https://dobrolinski.pl/polityka-prywatnosci</loc>
   </url>
   <url>
+    <loc>https://dobrolinski.pl/ha-giang</loc>
+  </url>
+  <url>
+    <loc>https://dobrolinski.pl/khao-sok</loc>
+  </url>
+  <url>
+    <loc>https://dobrolinski.pl/tramwaj-w-hongkongu</loc>
+  </url>
+  <url>
     <loc>https://dobrolinski.pl/w-drodze</loc>
   </url>
 </urlset>
@@ -258,7 +267,7 @@ describe('CMS: ebook „Na końcu jest człowiek” (szkic, nieopublikowany)', (
 
   it('gets a prerender route and a sitemap entry once published', () => {
     const withEbook = { ...site, pages: { ...site.pages, 'na-koncu-jest-czlowiek': draft } }
-    expect(publicRoutes(withEbook)).toEqual(['/', '/polityka-prywatnosci', '/na-koncu-jest-czlowiek', '/w-drodze'])
+    expect(publicRoutes(withEbook)).toEqual(['/', '/polityka-prywatnosci', '/ha-giang', '/khao-sok', '/na-koncu-jest-czlowiek', '/tramwaj-w-hongkongu', '/w-drodze'])
     expect(isUnpublishedRoute(withEbook, '/na-koncu-jest-czlowiek')).toBe(false)
     expect(sitemapXml(sitemapRoutes(withEbook))).toContain('<loc>https://dobrolinski.pl/na-koncu-jest-czlowiek</loc>')
   })
@@ -269,11 +278,11 @@ describe('CMS: trasy stron dodanych w panelu (catch-all)', () => {
   const withPages = { ...site, pages: { ...site.pages, zeta: page('zeta'), alfa: page('alfa'), ukryta: page('ukryta', true) } }
 
   it('every published page gets a prerender route, after the fixed ones, sorted by slug', () => {
-    expect(publicRoutes(withPages)).toEqual(['/', '/polityka-prywatnosci', '/alfa', '/ukryta', '/w-drodze', '/zeta'])
+    expect(publicRoutes(withPages)).toEqual(['/', '/polityka-prywatnosci', '/alfa', '/ha-giang', '/khao-sok', '/tramwaj-w-hongkongu', '/ukryta', '/w-drodze', '/zeta'])
   })
 
   it('the sitemap lists published pages without the noindex ones', () => {
-    expect(sitemapRoutes(withPages)).toEqual(['/', '/polityka-prywatnosci', '/alfa', '/w-drodze', '/zeta'])
+    expect(sitemapRoutes(withPages)).toEqual(['/', '/polityka-prywatnosci', '/alfa', '/ha-giang', '/khao-sok', '/tramwaj-w-hongkongu', '/w-drodze', '/zeta'])
     const xml = sitemapXml(sitemapRoutes(withPages))
     expect(xml).toContain('<loc>https://dobrolinski.pl/alfa</loc>')
     expect(xml).not.toContain('ukryta')
