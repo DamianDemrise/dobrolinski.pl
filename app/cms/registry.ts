@@ -13,6 +13,11 @@ import EbookHero from '~/components/EbookHero.vue'
 import FilmHero from '~/components/FilmHero.vue'
 import FilmPlayer from '~/components/FilmPlayer.vue'
 import FilmScene from '~/components/FilmScene.vue'
+import HomeIntro from '~/components/HomeIntro.vue'
+import PostHeader from '~/components/PostHeader.vue'
+import PostImage from '~/components/PostImage.vue'
+import PostList from '~/components/PostList.vue'
+import PostText from '~/components/PostText.vue'
 import PrivacyDocument from '~/components/PrivacyDocument.vue'
 import SiteFooter from '~/components/SiteFooter.vue'
 
@@ -20,7 +25,12 @@ export const blockRegistry: Record<BlockType, Component> = {
   'film-hero': FilmHero,
   'film-scene': FilmScene,
   'country-list': CountryList,
+  'home-intro': HomeIntro,
+  'post-list': PostList,
   'film-player': FilmPlayer,
+  'post-header': PostHeader,
+  'post-text': PostText,
+  'post-image': PostImage,
   'site-footer': SiteFooter,
   'back-link': BackLink,
   'privacy-document': PrivacyDocument,

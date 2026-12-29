@@ -56,6 +56,20 @@ export interface FilmPlayerProps extends FilmMedia {
   /** `start` w sekundach; `slug` to kotwica w adresie (/w-drodze#tajlandia). */
   chapters: (ListItem & { name: string, slug: string, start: number, image?: ImageValue })[]
 }
+export interface HomeIntroProps { title: string, text: string }
+export interface PostListProps { title: string }
+
+/** Góra wpisu: `cover` to zdjęcie na liście (i na górze, gdy nie ma filmu). */
+export interface PostHeaderProps extends FilmMedia {
+  title: string
+  country: string
+  /** RRRR-MM-DD; wpisy układają się od najnowszego. */
+  date: string
+  lead: string
+  cover?: ImageValue
+}
+export interface PostTextProps { heading: string, text: string }
+export interface PostImageProps { image?: ImageValue, caption: string }
 export interface SiteFooterProps { poweredLabel: string, poweredBrand: string, poweredHref: string, newTabNote: string }
 export interface BackLinkProps { label: string, href: string, trackPlace: string }
 
@@ -108,7 +122,12 @@ export interface BlockPropsMap {
   'film-hero': FilmHeroProps
   'film-scene': FilmSceneProps
   'country-list': CountryListProps
+  'home-intro': HomeIntroProps
+  'post-list': PostListProps
   'film-player': FilmPlayerProps
+  'post-header': PostHeaderProps
+  'post-text': PostTextProps
+  'post-image': PostImageProps
   'site-footer': SiteFooterProps
   'back-link': BackLinkProps
   'privacy-document': PrivacyDocumentProps

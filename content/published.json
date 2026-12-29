@@ -69,112 +69,19 @@
           "type": "film-hero"
         },
         {
-          "id": "scene-droga",
+          "id": "intro",
           "props": {
-            "country": "Wietnam",
-            "cta": "Zobacz film",
-            "focus": "55%",
-            "href": "/w-drodze#wietnam",
-            "poster": {
-              "alt": "",
-              "height": 720,
-              "src": "/wideo/droga.jpg",
-              "width": 1280
-            },
-            "video": "/wideo/droga.mp4",
-            "videoMobile": ""
+            "text": "Jeżdżę z rodziną i ze znajomymi, a po drodze nagrywam. Tu zbieram filmy i wpisy z tych wyjazdów: co zobaczyć, jak tam dojechać i na co uważać.\n\nNa co dzień najwięcej wrzucam na [[https://www.instagram.com/damiandeedee/|Instagram]].",
+            "title": "Cześć, tu Damian. Podróżuję. Kocham to."
           },
-          "type": "film-scene"
+          "type": "home-intro"
         },
         {
-          "id": "scene-jezioro",
+          "id": "posts",
           "props": {
-            "country": "Tajlandia",
-            "cta": "Zobacz film",
-            "focus": "50%",
-            "href": "/w-drodze#tajlandia",
-            "poster": {
-              "alt": "",
-              "height": 720,
-              "src": "/wideo/jezioro.jpg",
-              "width": 1280
-            },
-            "video": "/wideo/jezioro.mp4",
-            "videoMobile": ""
+            "title": "Wpisy"
           },
-          "type": "film-scene"
-        },
-        {
-          "id": "scene-malpa",
-          "props": {
-            "country": "Kambodża",
-            "cta": "Zobacz film",
-            "focus": "42%",
-            "href": "/w-drodze#kambodza",
-            "poster": {
-              "alt": "",
-              "height": 720,
-              "src": "/wideo/malpa.jpg",
-              "width": 1280
-            },
-            "video": "/wideo/malpa.mp4",
-            "videoMobile": ""
-          },
-          "type": "film-scene"
-        },
-        {
-          "id": "scene-tramwaj",
-          "props": {
-            "country": "Hongkong",
-            "cta": "Zobacz film",
-            "focus": "60%",
-            "href": "/w-drodze#hongkong",
-            "poster": {
-              "alt": "",
-              "height": 720,
-              "src": "/wideo/tramwaj.jpg",
-              "width": 1280
-            },
-            "video": "/wideo/tramwaj.mp4",
-            "videoMobile": ""
-          },
-          "type": "film-scene"
-        },
-        {
-          "id": "scene-wielblad",
-          "props": {
-            "country": "Egipt",
-            "cta": "Zobacz film",
-            "focus": "50%",
-            "href": "/w-drodze#egipt",
-            "poster": {
-              "alt": "",
-              "height": 720,
-              "src": "/wideo/wielblad.jpg",
-              "width": 1280
-            },
-            "video": "/wideo/wielblad.mp4",
-            "videoMobile": "/wideo/wielblad-tel.mp4"
-          },
-          "type": "film-scene"
-        },
-        {
-          "id": "scene-szczyt",
-          "props": {
-            "country": "Wietnam",
-            "cta": "Zobacz film",
-            "focus": "42%",
-            "href": "/w-drodze#wietnam",
-            "poster": {
-              "alt": "",
-              "height": 720,
-              "src": "/wideo/szczyt.jpg",
-              "width": 1280
-            },
-            "video": "/wideo/szczyt.mp4",
-            "videoMobile": ""
-          },
-          "type": "film-scene"
+          "type": "post-list"
         },
         {
           "id": "countries",
@@ -255,16 +162,181 @@
       "layout": "home",
       "seo": {
         "canonical": "https://dobrolinski.pl/",
-        "description": "Filmy z podróży Damiana Dobrolińskiego: Wietnam, Tajlandia, Kambodża, Hongkong i Egipt.",
+        "description": "Filmy i wpisy z podróży Damiana Dobrolińskiego: Wietnam, Tajlandia, Kambodża, Hongkong i Egipt.",
         "noindex": false,
         "ogDescription": "Wietnam, Tajlandia, Kambodża, Hongkong, Egipt",
         "ogImage": "https://dobrolinski.pl/og-home.jpg",
         "ogImageAlt": "Zielony kanion z rzeką w Wietnamie",
-        "ogTitle": "Damian Dobroliński: filmy z drogi",
-        "title": "Damian Dobroliński | Filmy z drogi"
+        "ogTitle": "Damian Dobroliński: filmy i wpisy z podróży",
+        "title": "Damian Dobroliński | Filmy i wpisy z podróży"
       },
       "slug": "",
       "title": "Strona główna"
+    },
+    "ha-giang": {
+      "blocks": [
+        {
+          "id": "header",
+          "props": {
+            "country": "Wietnam",
+            "cover": {
+              "alt": "Kręta droga w górach Ha Giang",
+              "height": 1350,
+              "src": "/wpisy/ha-giang-droga.jpg",
+              "width": 1080
+            },
+            "date": "2026-12-29",
+            "focus": "55%",
+            "lead": "Pętla w górach na północy Wietnamu. Około 350 kilometrów zakrętów, a za barierką kanion.",
+            "poster": {
+              "alt": "",
+              "height": 720,
+              "src": "/wideo/droga.jpg",
+              "width": 1280
+            },
+            "title": "Ha Giang na motorach",
+            "video": "/wideo/droga.mp4",
+            "videoMobile": ""
+          },
+          "type": "post-header"
+        },
+        {
+          "id": "b1",
+          "props": {
+            "heading": "Co to jest",
+            "text": "Ha Giang Loop to trasa, która zaczyna się i kończy w mieście Ha Giang. Prowadzi przez góry przy granicy z Chinami. Większość osób jedzie ją na motorze, sama albo z kierowcą, i dzieli na kilka dni z noclegami po drodze."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "b2",
+          "props": {
+            "heading": "Najlepszy kawałek",
+            "text": "Przełęcz Ma Pi Leng: około 20 kilometrów drogi wykutej w zboczu. W dole płynie zielona rzeka Nho Que. Warto stanąć kilka razy, bo za każdym zakrętem widać kanion trochę inaczej. Po samej rzece można też popłynąć łodzią."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "b3",
+          "props": {
+            "caption": "",
+            "image": {
+              "alt": "Rzeka Nho Que na dnie kanionu, widok z góry",
+              "height": 1350,
+              "src": "/wpisy/ha-giang-kanion.jpg",
+              "width": 1080
+            }
+          },
+          "type": "post-image"
+        },
+        {
+          "id": "b4",
+          "props": {
+            "heading": "Kiedy jechać",
+            "text": "Najczęściej poleca się wiosnę, od marca do maja, i jesień, od września do listopada. Latem trzeba liczyć się z deszczem, a wtedy ta droga przestaje być zabawna."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "b5",
+          "props": {
+            "heading": "Na co uważać",
+            "text": "Zanim wypożyczysz motor, sprawdź dwie rzeczy: czy Twoje prawo jazdy jest ważne w Wietnamie na tę pojemność i czy ubezpieczenie obejmuje jazdę motorem. Jeśli nie jeździsz na co dzień, weź miejsce za kierowcą. Widoki są te same, a ręce wolne do kręcenia."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "footer",
+          "props": {},
+          "ref": "site-footer",
+          "type": "global"
+        }
+      ],
+      "layout": "post",
+      "seo": {
+        "canonical": "https://dobrolinski.pl/ha-giang",
+        "description": "Ha Giang Loop na północy Wietnamu: jak wygląda trasa, przełęcz Ma Pi Leng, kiedy jechać i na co uważać przed wypożyczeniem motoru.",
+        "noindex": false,
+        "ogDescription": "Ha Giang Loop na północy Wietnamu: jak wygląda trasa, przełęcz Ma Pi Leng, kiedy jechać i na co uważać przed wypożyczeniem motoru.",
+        "ogImage": "https://dobrolinski.pl/wpisy/og-ha-giang.jpg",
+        "ogImageAlt": "Kanion rzeki Nho Que w Ha Giang",
+        "ogTitle": "Ha Giang na motorach",
+        "title": "Ha Giang na motorach | Damian Dobroliński"
+      },
+      "slug": "ha-giang",
+      "title": "Ha Giang na motorach"
+    },
+    "khao-sok": {
+      "blocks": [
+        {
+          "id": "header",
+          "props": {
+            "country": "Tajlandia",
+            "cover": {
+              "alt": "Zielone jezioro i porośnięte skały w Khao Sok",
+              "height": 1350,
+              "src": "/wpisy/khao-sok.jpg",
+              "width": 1080
+            },
+            "date": "2026-12-29",
+            "focus": "50%",
+            "lead": "Tajlandia to nie tylko plaże. W głębi lądu jest zielone jezioro, z którego wyrastają wapienne skały.",
+            "poster": {
+              "alt": "",
+              "height": 720,
+              "src": "/wideo/jezioro.jpg",
+              "width": 1280
+            },
+            "title": "Khao Sok: jezioro między skałami",
+            "video": "/wideo/jezioro.mp4",
+            "videoMobile": ""
+          },
+          "type": "post-header"
+        },
+        {
+          "id": "b1",
+          "props": {
+            "heading": "Skąd to jezioro",
+            "text": "Cheow Lan wygląda, jakby było tu od zawsze, a powstało w 1987 roku, po zbudowaniu zapory Ratchaprapha. Woda zalała dolinę i zostały tylko czubki skał."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "b2",
+          "props": {
+            "heading": "Jak się po nim poruszać",
+            "text": "Łodzią. Długie łodzie odpływają z przystani przy zaporze i tylko nimi dopłyniesz do domków na wodzie. Można przyjechać na jeden dzień albo zostać na noc na jeziorze."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "b3",
+          "props": {
+            "heading": "Kiedy jechać",
+            "text": "Najłatwiej w porze suchej, mniej więcej od grudnia do kwietnia. W deszczowej jest zieleniej i luźniej, ale szlaki są śliskie i zdarzają się pijawki."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "footer",
+          "props": {},
+          "ref": "site-footer",
+          "type": "global"
+        }
+      ],
+      "layout": "post",
+      "seo": {
+        "canonical": "https://dobrolinski.pl/khao-sok",
+        "description": "Jezioro Cheow Lan w parku Khao Sok w Tajlandii: skąd się wzięło, jak po nim pływać i kiedy przyjechać.",
+        "noindex": false,
+        "ogDescription": "Jezioro Cheow Lan w parku Khao Sok w Tajlandii: skąd się wzięło, jak po nim pływać i kiedy przyjechać.",
+        "ogImage": "https://dobrolinski.pl/wpisy/og-khao-sok.jpg",
+        "ogImageAlt": "Jezioro Cheow Lan w parku Khao Sok",
+        "ogTitle": "Khao Sok: jezioro między skałami",
+        "title": "Khao Sok: jezioro między skałami | Damian Dobroliński"
+      },
+      "slug": "khao-sok",
+      "title": "Khao Sok: jezioro między skałami"
     },
     "polityka-prywatnosci": {
       "blocks": [
@@ -587,6 +659,78 @@
       },
       "slug": "polityka-prywatnosci",
       "title": "Polityka prywatności"
+    },
+    "tramwaj-w-hongkongu": {
+      "blocks": [
+        {
+          "id": "header",
+          "props": {
+            "country": "Hongkong",
+            "cover": {
+              "alt": "Piętrowy tramwaj na ulicy w Hongkongu",
+              "height": 1350,
+              "src": "/wpisy/hongkong-tramwaj.jpg",
+              "width": 1080
+            },
+            "date": "2026-12-29",
+            "focus": "60%",
+            "lead": "Najlepsza wycieczka po mieście ma dwa piętra i jeździ od 1904 roku.",
+            "poster": {
+              "alt": "",
+              "height": 720,
+              "src": "/wideo/tramwaj.jpg",
+              "width": 1280
+            },
+            "title": "Tramwajem przez Hongkong",
+            "video": "/wideo/tramwaj.mp4",
+            "videoMobile": ""
+          },
+          "type": "post-header"
+        },
+        {
+          "id": "b1",
+          "props": {
+            "heading": "Dlaczego warto",
+            "text": "Tramwaje jeżdżą po wyspie Hongkong, z Kennedy Town do Shau Kei Wan, trasą długą na jakieś 13 kilometrów. Miejscowi mówią na nie „ding ding”, od dzwonka. Siadasz na górze, najlepiej z przodu, i miasto samo się przewija."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "b2",
+          "props": {
+            "heading": "Jak się jeździ",
+            "text": "Wsiadasz, jedziesz i wysiadasz, gdzie chcesz: jeden przystanek albo cała trasa. Zapłacisz kartą Octopus, a także kartą płatniczą lub telefonem, więc nie musisz szukać drobnych."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "b3",
+          "props": {
+            "heading": "Dobra rada",
+            "text": "Tramwaj jest powolny i to jest jego zaleta. Jeśli się spieszysz, wybierz metro. Jeśli masz godzinę i chcesz zobaczyć zwykłe życie między wieżowcami, wybierz górny pokład."
+          },
+          "type": "post-text"
+        },
+        {
+          "id": "footer",
+          "props": {},
+          "ref": "site-footer",
+          "type": "global"
+        }
+      ],
+      "layout": "post",
+      "seo": {
+        "canonical": "https://dobrolinski.pl/tramwaj-w-hongkongu",
+        "description": "Piętrowy tramwaj w Hongkongu: którędy jeździ, jak się nim poruszać i dlaczego warto usiąść na górze.",
+        "noindex": false,
+        "ogDescription": "Piętrowy tramwaj w Hongkongu: którędy jeździ, jak się nim poruszać i dlaczego warto usiąść na górze.",
+        "ogImage": "https://dobrolinski.pl/wpisy/og-hongkong.jpg",
+        "ogImageAlt": "Piętrowy tramwaj w Hongkongu",
+        "ogTitle": "Tramwajem przez Hongkong",
+        "title": "Tramwajem przez Hongkong | Damian Dobroliński"
+      },
+      "slug": "tramwaj-w-hongkongu",
+      "title": "Tramwajem przez Hongkong"
     },
     "w-drodze": {
       "blocks": [

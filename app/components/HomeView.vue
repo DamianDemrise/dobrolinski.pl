@@ -8,17 +8,17 @@ defineProps<{ page: PageDocument }>()
 const root = ref<HTMLElement | null>(null)
 const { paused, toggle } = useFilmPlayback(root)
 
-// Po wejściu wprost na /#panstwa trasa dostaje kotwicę dopiero po zamontowaniu strony.
+// Po wejściu wprost na /#wpisy trasa dostaje kotwicę dopiero po zamontowaniu strony.
 const { currentRoute } = useRouter()
 const onHash = () => {
-  if (currentRoute.value.hash === COUNTRIES_HASH) showCountries()
+  showSection(currentRoute.value.hash)
 }
 watch(() => currentRoute.value.hash, onHash)
 onMounted(onHash)
 </script>
 
 <template>
-  <section ref="root" class="view film-view" aria-labelledby="site-title" tabindex="-1">
+  <section ref="root" class="view film-view film-view--read film-view--home" aria-labelledby="site-title" tabindex="-1">
     <FilmHeader :paused="paused" @toggle="toggle" />
     <CmsBlocks :page="page" region="scenes" />
     <CmsBlocks :page="page" region="footer" />

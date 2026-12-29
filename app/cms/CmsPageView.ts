@@ -9,11 +9,13 @@ import type { LayoutName } from '~~/cms/regions'
 import EbookView from '~/components/EbookView.vue'
 import FilmPageView from '~/components/FilmPageView.vue'
 import HomeView from '~/components/HomeView.vue'
+import PostView from '~/components/PostView.vue'
 import PrivacyView from '~/components/PrivacyView.vue'
 
 export const layoutRegistry: Record<LayoutName, Component> = {
   home: HomeView,
   film: FilmPageView,
+  post: PostView,
   document: PrivacyView,
   ebook: EbookView,
 }

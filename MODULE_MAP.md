@@ -3,8 +3,9 @@
 | Funkcja | Widok | Logika | Dane | Style | Test |
 |---|---|---|---|---|---|
 | Strony i przejścia | `app.vue` (`NuxtPage`), `pages/*.vue` → `app/cms/CmsPageView.ts` (layout wg `page.layout`) | routing Nuxt, `useCmsPage(slug)` | `content/published.json` | `motion.css` (`.view-*`) | `cms.test.ts` + `scripts/regression-html.mjs` |
-| Strona główna | `HomeView.vue` (obszary `scenes`, `footer`), bloki `FilmHero.vue`, `FilmScene.vue`, `CountryList.vue`, `SiteFooter.vue`; `FilmHeader.vue`, `FilmVideo.vue` | `useFilmPlayback.ts` | `content/published.json`, pliki w `public/wideo/` | `film.css` | `site-content.test.ts` |
-| Film `/w-drodze` | `FilmPageView.vue` (obszary `player`, `footer`), blok `FilmPlayer.vue` | `useFilmPlayback.ts`, `utils/countries.ts` (Menu), `utils/chapters.ts`, `utils/filmPlay.ts` | blok `film-player` (rozdziały: `start` w sekundach) | `film.css` | `site-content.test.ts` |
+| Strona główna | `HomeView.vue` (obszary `scenes`, `footer`), bloki `FilmHero.vue`, `HomeIntro.vue`, `PostList.vue`, `CountryList.vue` (`FilmScene.vue` do dodania w panelu), `SiteFooter.vue`; `FilmHeader.vue`, `FilmVideo.vue` | `useFilmPlayback.ts` | `content/published.json`, pliki w `public/wideo/` | `film.css`, `post.css` | `site-content.test.ts` |
+| Wpis `/<adres>` | `PostView.vue` (obszary `post`, `footer`), bloki `PostHeader.vue`, `PostText.vue`, `PostImage.vue`; `RichText.vue` | `useFilmPlayback.ts`, `cms/posts.ts` (lista, daty, akapity) | strony w układzie `post`, zdjęcia w `public/wpisy/` albo z panelu | `post.css` | `site-content.test.ts` |
+| Film `/w-drodze` | `FilmPageView.vue` (obszary `player`, `footer`), blok `FilmPlayer.vue` | `useFilmPlayback.ts`, `utils/sections.ts` (menu), `utils/chapters.ts`, `utils/filmPlay.ts` | blok `film-player` (rozdziały: `start` w sekundach) | `film.css` | `site-content.test.ts` |
 | Powrót na główną | `BackLink.vue` | `NuxtLink` | komponent `back-link` | `workshop.css` | `cms.test.ts` |
 | Światło kursora | `app.vue` | `usePointerLight.ts` | — | `base.css` | weryfikacja DOM/manualna |
 | Intro | `IntroReveal.vue` | CSS animation | — | `motion.css` | reduced-motion/manualna |

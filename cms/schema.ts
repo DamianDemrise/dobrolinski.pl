@@ -27,6 +27,9 @@ const section = { movable: true, removable: true, hideable: true, duplicable: fa
 const block = (type: BlockType, label: string, fields: FieldDef[], restrictions: Partial<typeof fixed>, maxPerPage = 1) =>
   defineBlock({ type, label, region: blockRegions[type], fields, defaults: {}, restrictions, maxPerPage })
 
+/** Dłuższy tekst: akapity oddziela pusta linia. */
+const longText = (key: string, label: string): FieldDef => ({ key, label, type: 'textarea', format: 'links', help: 'Pusta linia zaczyna nowy akapit. Link: [[adres|etykieta]]' })
+
 const link = (key: string, label: string, help?: string): FieldDef => ({ key, label, type: 'text', format: 'url', help })
 
 /** Wspólne pola filmu w tle (FilmMedia). Pliki wideo leżą w public/wideo albo pod adresem https. */
@@ -71,6 +74,34 @@ export const blocks = {
       { key: 'image', label: 'Zdjęcie', type: 'image' },
     ], { minItems: 1, maxItems: 12 }),
   ], fixed),
+
+  'home-intro': block('home-intro', 'Wstęp pod filmem', [
+    text('title', 'Nagłówek', { maxLength: 90 }),
+    longText('text', 'Tekst'),
+  ], section),
+
+  'post-list': block('post-list', 'Lista wpisów (sama się uzupełnia)', [
+    text('title', 'Nagłówek', { maxLength: 60, help: 'Wpisy pojawiają się tu same po publikacji.' }),
+  ], fixed),
+
+  'post-header': block('post-header', 'Góra wpisu', [
+    text('title', 'Tytuł', { required: true, maxLength: 80 }),
+    text('country', 'Państwo', { maxLength: 40 }),
+    { key: 'date', label: 'Data (RRRR-MM-DD)', type: 'text', maxLength: 10, help: 'Na przykład 2026-12-29. Wpisy układają się od najnowszego.' },
+    area('lead', 'Jedno, dwa zdania na początek', { maxLength: 300 }),
+    { key: 'cover', label: 'Zdjęcie główne (pionowe)', type: 'image' },
+    ...media,
+  ], fixed),
+
+  'post-text': block('post-text', 'Tekst', [
+    text('heading', 'Śródtytuł (opcjonalnie)', { maxLength: 80 }),
+    longText('text', 'Tekst'),
+  ], { movable: true, removable: true, hideable: true, duplicable: true }, 40),
+
+  'post-image': block('post-image', 'Zdjęcie', [
+    { key: 'image', label: 'Zdjęcie', type: 'image' },
+    text('caption', 'Podpis (opcjonalnie)', { maxLength: 160 }),
+  ], { movable: true, removable: true, hideable: true, duplicable: true }, 40),
 
   'site-footer': block('site-footer', 'Stopka: Powered by i polityka prywatności', [
     text('poweredLabel', 'Tekst przed marką'),
@@ -171,7 +202,8 @@ export const globals: SiteSchema['globals'] = {
 
 /** `starter`: stałe bloki układu dla nowej pustej strony (panel podstawia za nie komponent globalny, jeśli jest). */
 export const layouts: SiteSchema['layouts'] = {
-  home: { label: 'Strona główna', regions: [...layoutRegions.home], starter: ['film-hero', 'country-list', 'site-footer'] },
+  home: { label: 'Strona główna', regions: [...layoutRegions.home], starter: ['film-hero', 'home-intro', 'post-list', 'country-list', 'site-footer'] },
+  post: { label: 'Wpis', regions: [...layoutRegions.post], starter: ['post-header', 'post-text', 'site-footer'] },
   film: { label: 'Film', regions: [...layoutRegions.film], starter: ['film-player', 'site-footer'] },
   document: { label: 'Dokument', regions: [...layoutRegions.document], starter: ['privacy-document', 'back-link'] },
   ebook: { label: 'Ebook', regions: [...layoutRegions.ebook], starter: ['ebook-hero', 'ebook-form', 'back-link'] },

@@ -4,7 +4,7 @@
  */
 import { isSafeUrl } from '@demrise/cms-core'
 import type { PageDocument } from '@demrise/cms-core'
-import type { FilmPlayerProps, SiteGlobal } from './types'
+import type { FilmPlayerProps, PostHeaderProps, SiteGlobal } from './types'
 
 export const mailHref = (email: string, subject?: string) =>
   subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`
@@ -33,6 +33,18 @@ export function videoSchema(film: FilmPlayerProps, seo: Pick<PageDocument['seo']
     'contentUrl': new URL(film.video, seo.canonical).href,
   }
 }
+
+/** Schema.org BlogPosting strony wpisu. */
+export const postSchema = (post: PostHeaderProps, seo: Pick<PageDocument['seo'], 'canonical'>) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  'headline': post.title,
+  'description': post.lead,
+  'mainEntityOfPage': seo.canonical,
+  'author': { '@type': 'Person', 'name': 'Damian Dobroliński', 'url': new URL('/', seo.canonical).href },
+  ...(post.date ? { datePublished: post.date } : {}),
+  ...(post.cover ? { image: new URL(post.cover.src, seo.canonical).href } : {}),
+})
 
 export type LinkSegment = string | { href: string, label: string }
 
