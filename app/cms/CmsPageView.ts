@@ -7,13 +7,13 @@ import type { Component, PropType } from 'vue'
 import { defineComponent, h } from 'vue'
 import type { LayoutName } from '~~/cms/regions'
 import EbookView from '~/components/EbookView.vue'
+import FilmPageView from '~/components/FilmPageView.vue'
 import HomeView from '~/components/HomeView.vue'
 import PrivacyView from '~/components/PrivacyView.vue'
-import WorkshopView from '~/components/WorkshopView.vue'
 
 export const layoutRegistry: Record<LayoutName, Component> = {
   home: HomeView,
-  workshop: WorkshopView,
+  film: FilmPageView,
   document: PrivacyView,
   ebook: EbookView,
 }

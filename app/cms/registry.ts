@@ -6,39 +6,23 @@ import type { Component } from 'vue'
 import { blockRegions } from '~~/cms/regions'
 import type { BlockType } from '~~/cms/types'
 import BackLink from '~/components/BackLink.vue'
-import ContactLinks from '~/components/ContactLinks.vue'
-import CurrentProjectLink from '~/components/CurrentProjectLink.vue'
+import CountryList from '~/components/CountryList.vue'
 import EbookContents from '~/components/EbookContents.vue'
 import EbookForm from '~/components/EbookForm.vue'
 import EbookHero from '~/components/EbookHero.vue'
-import HomeStage from '~/components/HomeStage.vue'
+import FilmHero from '~/components/FilmHero.vue'
+import FilmPlayer from '~/components/FilmPlayer.vue'
+import FilmScene from '~/components/FilmScene.vue'
 import PrivacyDocument from '~/components/PrivacyDocument.vue'
 import SiteFooter from '~/components/SiteFooter.vue'
-import WorkshopAbout from '~/components/WorkshopAbout.vue'
-import WorkshopAudience from '~/components/WorkshopAudience.vue'
-import WorkshopBeliefs from '~/components/WorkshopBeliefs.vue'
-import WorkshopClosing from '~/components/WorkshopClosing.vue'
-import WorkshopHero from '~/components/WorkshopHero.vue'
-import WorkshopManifest from '~/components/WorkshopManifest.vue'
-import WorkshopParts from '~/components/WorkshopParts.vue'
-import WorkshopProcess from '~/components/WorkshopProcess.vue'
-import WorkshopProgram from '~/components/WorkshopProgram.vue'
 
 export const blockRegistry: Record<BlockType, Component> = {
-  'home-stage': HomeStage,
-  'current-project': CurrentProjectLink,
-  'contact-links': ContactLinks,
+  'film-hero': FilmHero,
+  'film-scene': FilmScene,
+  'country-list': CountryList,
+  'film-player': FilmPlayer,
   'site-footer': SiteFooter,
   'back-link': BackLink,
-  'workshop-hero': WorkshopHero,
-  'workshop-manifest': WorkshopManifest,
-  'workshop-program': WorkshopProgram,
-  'workshop-beliefs': WorkshopBeliefs,
-  'workshop-parts': WorkshopParts,
-  'workshop-about': WorkshopAbout,
-  'workshop-audience': WorkshopAudience,
-  'workshop-process': WorkshopProcess,
-  'workshop-closing': WorkshopClosing,
   'privacy-document': PrivacyDocument,
   'ebook-hero': EbookHero,
   'ebook-contents': EbookContents,

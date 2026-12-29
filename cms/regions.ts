@@ -5,20 +5,12 @@ import type { BlockType } from './types'
  * i dla renderera w publicznym bundlu (bez ładowania definicji pól).
  */
 export const blockRegions: Record<BlockType, string> = {
-  'home-stage': 'identity',
-  'current-project': 'identity',
-  'contact-links': 'identity',
+  'film-hero': 'scenes',
+  'film-scene': 'scenes',
+  'country-list': 'scenes',
+  'film-player': 'player',
   'site-footer': 'footer',
   'back-link': 'back',
-  'workshop-hero': 'hero',
-  'workshop-manifest': 'main',
-  'workshop-program': 'main',
-  'workshop-beliefs': 'main',
-  'workshop-parts': 'main',
-  'workshop-about': 'main',
-  'workshop-audience': 'main',
-  'workshop-process': 'main',
-  'workshop-closing': 'main',
   'privacy-document': 'main',
   'ebook-hero': 'ebook',
   'ebook-contents': 'ebook',
@@ -26,8 +18,8 @@ export const blockRegions: Record<BlockType, string> = {
 }
 
 export const layoutRegions = {
-  home: ['identity', 'footer'],
-  workshop: ['hero', 'main', 'back'],
+  home: ['scenes', 'footer'],
+  film: ['player', 'footer'],
   document: ['main', 'back'],
   // Własny obszar: bloki ebooka nie trafiają do palety innych stron.
   ebook: ['ebook', 'back'],

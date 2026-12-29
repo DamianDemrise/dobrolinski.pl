@@ -17,12 +17,12 @@ describe('adres nowej strony', () => {
   })
 
   it('komunikaty: pusty, format, zarezerwowany, zajęty, poprawny', () => {
-    const taken = ['', 'poznaj-czlowieka']
+    const taken = ['', 'w-drodze']
     expect(pageSlugMessage('', taken)).toMatch(/Podaj/)
     for (const bad of ['a/b', 'A', 'a--b', '-a', 'a_b']) expect(pageSlugMessage(bad, taken)).toMatch(/małe litery/)
     expect(pageSlugMessage('a'.repeat(65), taken)).toMatch(/64/)
-    for (const reserved of ['admin', 'api', 'media', 'oferta', 'workshop', '404', 'index']) expect(pageSlugMessage(reserved, taken)).toMatch(/zarezerwowany/)
-    expect(pageSlugMessage('poznaj-czlowieka', taken)).toMatch(/już istnieje/)
+    for (const reserved of ['admin', 'api', 'media', 'oferta', 'wideo', '404', 'index']) expect(pageSlugMessage(reserved, taken)).toMatch(/zarezerwowany/)
+    expect(pageSlugMessage('w-drodze', taken)).toMatch(/już istnieje/)
     expect(pageSlugMessage('nowa-strona', taken)).toBeNull()
   })
 })
@@ -38,11 +38,11 @@ describe('pusty dokument w układzie', () => {
   }
 
   it('stały blok z komponentem globalnym → instancja komponentu; bez komponentu → wartości domyślne', () => {
-    const workshop = layoutBlocks('workshop', siteSchema, components)
-    expect(workshop.map(b => b.type === 'global' ? `global:${b.ref}` : b.type)).toEqual(['workshop-hero', 'workshop-closing', 'global:back-link'])
-    const bare = layoutBlocks('workshop', siteSchema)
-    expect(bare.map(b => b.type)).toEqual(['workshop-hero', 'workshop-closing', 'back-link'])
-    expect(validatePage({ ...emptyPage('X', 'x', 'workshop', siteSchema), blocks: bare }, siteSchema)).toEqual([])
+    const film = layoutBlocks('film', siteSchema, components)
+    expect(film.map(b => b.type === 'global' ? `global:${b.ref}` : b.type)).toEqual(['film-player', 'global:site-footer'])
+    const bare = layoutBlocks('film', siteSchema)
+    expect(bare.map(b => b.type)).toEqual(['film-player', 'site-footer'])
+    expect(validatePage({ ...emptyPage('X', 'x', 'film', siteSchema), blocks: bare }, siteSchema)).toEqual([])
   })
 
   it('układ bez `starter`: bloki nieusuwalne z jego obszarów', () => {
@@ -58,17 +58,17 @@ describe('pusty dokument w układzie', () => {
 
 describe('kopia strony', () => {
   it('te same bloki i układ, nowe id bloków i elementów list, instancje komponentów zostają', () => {
-    const source = site.pages['poznaj-czlowieka']!
-    const copy = copyPage(source, 'Warsztat 2', 'warsztat-2')
+    const source = site.pages['w-drodze']!
+    const copy = copyPage(source, 'Film 2', 'film-2')
     expect(validatePage(copy, siteSchema, site.components)).toEqual([])
-    expect(copy).toMatchObject({ title: 'Warsztat 2', slug: 'warsztat-2', layout: source.layout })
-    expect(copy.seo.canonical).toBe('https://dobrolinski.pl/warsztat-2')
+    expect(copy).toMatchObject({ title: 'Film 2', slug: 'film-2', layout: source.layout })
+    expect(copy.seo.canonical).toBe('https://dobrolinski.pl/film-2')
     expect(copy.blocks.map(b => b.type)).toEqual(source.blocks.map(b => b.type))
     const sourceIds = new Set(source.blocks.map(b => b.id))
     expect(copy.blocks.every(b => !sourceIds.has(b.id))).toBe(true)
     expect(copy.blocks.filter(b => b.type === 'global').map(b => b.ref)).toEqual(source.blocks.filter(b => b.type === 'global').map(b => b.ref))
-    const program = (b: { props: Record<string, unknown> }) => (b.props.topics as { _id?: string }[] | undefined)?.[0]?._id
-    const i = source.blocks.findIndex(b => b.type === 'workshop-program')
-    if (program(source.blocks[i]!)) expect(program(copy.blocks[i]!)).not.toBe(program(source.blocks[i]!))
+    const chapter = (b: { props: Record<string, unknown> }) => (b.props.chapters as { _id?: string }[] | undefined)?.[0]?._id
+    const i = source.blocks.findIndex(b => b.type === 'film-player')
+    if (chapter(source.blocks[i]!)) expect(chapter(copy.blocks[i]!)).not.toBe(chapter(source.blocks[i]!))
   })
 })

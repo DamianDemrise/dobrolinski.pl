@@ -6,16 +6,17 @@ import { vCms } from '@demrise/cms-runtime/directive'
 defineProps<{ data: SiteFooterProps }>()
 
 const globals = useCmsGlobals()
-const legal = computed(() => globals.value.site.legal)
+const site = computed(() => globals.value.site)
+const { panelOpen } = useAnalyticsConsent()
 </script>
 
 <template>
-  <div class="powered">
+  <footer class="film-footer">
     <a :href="data.poweredHref" target="_blank" rel="noopener noreferrer">
-      {{ ' ' }}{{ data.poweredLabel }} <strong v-cms="'poweredBrand'">{{ data.poweredBrand }}</strong>
+      {{ data.poweredLabel }} <span v-cms="'poweredBrand'">{{ data.poweredBrand }}</span>
       <span class="sr-only">{{ data.newTabNote }}</span>
     </a>
-    <span class="powered__sep" aria-hidden="true">·</span>
-    <NuxtLink :to="legal.privacyHref">{{ legal.privacyLabel }}</NuxtLink>
-  </div>
+    <NuxtLink :to="site.legal.privacyHref">{{ site.legal.privacyLabel }}</NuxtLink>
+    <button type="button" @click="panelOpen = true">{{ site.consent.reopen }}</button>
+  </footer>
 </template>

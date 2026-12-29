@@ -15,7 +15,7 @@ export const PAGE_SLUG_MAX = 64
 export const RESERVED_PAGE_SLUGS: readonly string[] = [
   'admin', 'api', 'media', '_nuxt', '200', '404', 'index', 'home',
   'sitemap.xml', 'robots.txt', 'favicon.svg', 'CNAME', 'cname',
-  'oferta', 'workshop', 'og-home.png', 'og-poznaj-czlowieka.png',
+  'oferta', 'wideo', 'og-home.jpg', 'poznaj-czlowieka', 'poznaj-czlowieka.html',
 ]
 
 export type PageSlugProblem = 'empty' | 'too_long' | 'format' | 'reserved'

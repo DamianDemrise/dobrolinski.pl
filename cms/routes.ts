@@ -6,7 +6,7 @@
 export const SITE_ORIGIN = 'https://dobrolinski.pl'
 
 /** Strony z własnym plikiem w app/pages, w kolejności jak w sitemap.xml sprzed CMS. */
-const FIXED_SLUGS = ['', 'poznaj-czlowieka', 'polityka-prywatnosci']
+const FIXED_SLUGS = ['', 'polityka-prywatnosci']
 
 /** Minimum dokumentu strony potrzebne trasom (bez zależności od rdzenia). */
 interface RoutedSite { pages: Record<string, { seo?: { noindex?: boolean } } | undefined> }

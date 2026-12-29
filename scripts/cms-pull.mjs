@@ -20,7 +20,7 @@ const SNAPSHOT = resolve(ROOT, 'content/published.json')
 const TOKENS_MAP = resolve(ROOT, 'cms/tokens-css.json')
 const MEDIA_DIR = resolve(ROOT, 'public/media')
 const TIMEOUT_MS = 15000
-const REQUIRED_PAGES = ['', 'poznaj-czlowieka', 'polityka-prywatnosci']
+const REQUIRED_PAGES = ['', 'polityka-prywatnosci']
 const TOKEN_GROUPS = ['colors', 'typography', 'spacing', 'widths', 'radius', 'breakpoints']
 /**
  * /media/<id>/<plik>, opcjonalnie z adresem TEGO API przed ścieżką (nie z dowolnego hosta).
@@ -70,7 +70,7 @@ export function validateSite(site, blocked = blockedPhrases()) {
       else if (block.type === 'global' && !Object.hasOwn(site.components, block.ref ?? '')) issues.push(`strona "${slug}" blok ${i}: brak komponentu ${block.ref}`)
     })
   }
-  for (const key of ['site', 'workshop']) if (!isObject(site.globals[key])) issues.push(`brak globalu "${key}"`)
+  for (const key of ['site']) if (!isObject(site.globals[key])) issues.push(`brak globalu "${key}"`)
   for (const group of TOKEN_GROUPS) if (!isObject(site.tokens[group])) issues.push(`tokens.${group}`)
   const text = squashText(JSON.stringify(site))
   if (blocked.some(phrase => text.includes(squashText(phrase)))) issues.push('treść zawiera frazę zablokowaną (CMS_BLOCKED_TEXT)')

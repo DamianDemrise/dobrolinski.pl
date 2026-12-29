@@ -5,8 +5,8 @@
  */
 import type { PageDocument } from '@demrise/cms-core'
 import { publishedContent } from './site'
-import { pageBlock } from './workshop'
+import type { PrivacyDocumentProps } from '../../cms/types'
 
 export const privacyPage = publishedContent.pages['polityka-prywatnosci'] as PageDocument
 
-export const privacy = pageBlock(privacyPage, 'privacy-document')
+export const privacy = privacyPage.blocks.find(block => block.type === 'privacy-document')!.props as unknown as PrivacyDocumentProps

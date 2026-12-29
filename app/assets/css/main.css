@@ -1,9 +1,8 @@
+@import '@fontsource-variable/archivo/wdth.css';
 @import './tokens.css';
 @import './base.css';
-@import './experience.css';
+@import './film.css';
 @import './workshop.css';
-@import './workshop-sections.css';
-@import './workshop-chapters.css';
 @import './workshop-offer.css';
 @import './privacy.css';
 @import './ebook.css';

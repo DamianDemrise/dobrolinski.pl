@@ -22,7 +22,7 @@ describe('click tracking', () => {
   })
 
   it('keeps an empty place when none is given', () => {
-    document.body.innerHTML = '<a href="/poznaj-czlowieka" data-track="open_project">projekt</a>'
+    document.body.innerHTML = '<a href="/w-drodze" data-track="film_open">film</a>'
     expect(trackPayloadFrom(document.querySelector('a'))?.track_place).toBe('')
   })
 })

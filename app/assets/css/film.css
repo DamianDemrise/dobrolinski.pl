@@ -1,0 +1,315 @@
+/* Strona główna i strona filmu: pełnoekranowe ujęcia, mało tekstu. Przewija się .film-view, nie body. */
+
+.film-view {
+  --film-x: clamp(1.25rem, 4vw, 4rem);
+  --film-lift: 0rem;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  background: #000;
+  color: #fff;
+  font-family: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.film-view a {
+  text-decoration: none;
+}
+
+.film-view button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.film-view :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+.film-header {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem var(--film-x);
+  background: linear-gradient(rgba(0, 0, 0, 0.55), transparent);
+  font-weight: 600;
+}
+
+.film-header__actions {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.film-header a,
+.film-header button {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.film-frame {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.film-frame::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  content: '';
+  pointer-events: none;
+}
+
+.film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film-caption {
+  position: absolute;
+  z-index: 2;
+  right: var(--film-x);
+  bottom: calc(max(4.6rem, 9svh) + var(--film-lift));
+  left: var(--film-x);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.film-caption h1,
+.film-caption h2 {
+  font-size: clamp(1.7rem, 3vw, 2.9rem);
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.film-caption p {
+  margin-top: 0.35rem;
+}
+
+.film-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3rem;
+  font-weight: 600;
+}
+
+.film-play::before {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 62% no-repeat;
+  content: '';
+  transition: transform 250ms ease;
+}
+
+.film-play:hover::before {
+  transform: scale(1.12);
+}
+
+/* Koniec strony: państwa i kontakt. */
+
+.film-countries {
+  display: flex;
+  min-height: calc(100% - 5rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.2rem, 5vh, 3.4rem);
+  padding: 6rem var(--film-x) 2rem;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.film-countries__list {
+  display: flex;
+  max-width: 22ch;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 0.7em;
+  padding: 0;
+  font-size: clamp(2rem, 5.2vw, 4.6rem);
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  list-style: none;
+}
+
+.film-countries__list span {
+  color: #7a7a7a;
+}
+
+.film-countries__list a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.14em;
+}
+
+.film-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 2rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.film-contact a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.film-footer {
+  display: flex;
+  min-height: 5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 2rem;
+  padding: 0 var(--film-x) 1.5rem;
+  color: #a9a9a9;
+  font-size: 0.9rem;
+  scroll-snap-align: end;
+}
+
+.film-footer > * {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 2.75rem;
+}
+
+/* Strona filmu: rozdziały na pasku i kafelki pod filmem. */
+
+.film-frame--player .film-caption {
+  bottom: calc(6.4rem + var(--film-lift));
+}
+
+.film-chapters {
+  position: absolute;
+  z-index: 3;
+  right: var(--film-x);
+  bottom: calc(1.4rem + var(--film-lift));
+  left: var(--film-x);
+  display: flex;
+  gap: 0.4rem;
+}
+
+.film-chapters button {
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1;
+  padding-top: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.75;
+  text-align: left;
+}
+
+.film-chapters button[aria-current='true'] {
+  opacity: 1;
+}
+
+.film-chapters i {
+  display: block;
+  height: 3px;
+  margin-bottom: 0.5rem;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.film-chapters b {
+  display: block;
+  height: 100%;
+  background: #fff;
+}
+
+.film-more {
+  padding: clamp(5rem, 9vw, 7rem) var(--film-x) clamp(2.5rem, 5vw, 4rem);
+  scroll-snap-align: start;
+}
+
+.film-tiles {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.4rem;
+}
+
+.film-tiles button {
+  text-align: left;
+}
+
+.film-tiles img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.film-tiles b {
+  display: block;
+  margin-top: 0.7rem;
+  font-weight: 600;
+}
+
+/* Na stronach z filmem „Cookies” jest w stopce, pływający przycisk zasłaniałby rozdziały. */
+.site-stage:has(.film-view) .consent-toggle {
+  display: none;
+}
+
+/* Dopóki widać pytanie o statystyki, podpisy i rozdziały stoją nad nim. */
+.site-stage:has(.consent) .film-view {
+  --film-lift: 9.5rem;
+}
+
+@media (max-width: 640px) {
+  .film-video {
+    object-position: var(--focus, 50%) 50%;
+  }
+
+  .film-chapters button {
+    align-self: flex-start;
+  }
+
+  .film-chapters span {
+    display: none;
+  }
+
+  .film-chapters button[aria-current='true'] span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .film-tiles {
+    grid-auto-columns: 62%;
+    margin-inline: calc(var(--film-x) * -1);
+    padding-inline: var(--film-x);
+    overflow-x: auto;
+    scroll-padding: var(--film-x);
+    scroll-snap-type: x mandatory;
+  }
+
+  .film-tiles button {
+    scroll-snap-align: start;
+  }
+}

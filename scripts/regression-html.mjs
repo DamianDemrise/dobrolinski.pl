@@ -20,7 +20,7 @@ const argValue = (name, fallback) => {
 const BASELINE = resolve(argValue('--baseline', process.env.CMS_BASELINE_DIR || '../dobrolinski-cms-baseline/public'))
 const OUTPUT = resolve(argValue('--output', '.output/public'))
 
-const HTML_FILES = ['index.html', 'poznaj-czlowieka.html', 'polityka-prywatnosci.html', '404.html', '200.html']
+const HTML_FILES = ['index.html', 'w-drodze.html', 'polityka-prywatnosci.html', '404.html', '200.html']
 const TEXT_FILES = ['sitemap.xml', 'robots.txt']
 
 const normalizeAssets = s => s.replace(/\/_nuxt\/[\w.-]+\.(js|css)\b/g, '/_nuxt/[asset].$1')

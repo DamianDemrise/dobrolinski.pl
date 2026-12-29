@@ -79,17 +79,3 @@
 }
 
 /* Subtelny link do polityki: stopka strony głównej i koniec warsztatu. */
-.privacy-link {
-  color: rgba(255, 255, 255, 0.32);
-  font-size: var(--type-small, 0.9rem);
-  text-decoration: none;
-  transition: color 220ms ease;
-}
-
-.privacy-link:hover {
-  color: rgba(255, 255, 255, 0.66);
-}
-
-.workshop-epilogue__legal {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-}

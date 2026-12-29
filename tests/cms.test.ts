@@ -21,7 +21,7 @@ import ebookDraft from '../cms-worker/drafts/na-koncu-jest-czlowiek.json'
 
 const site = published as unknown as PublishedSite
 const root = (p: string) => resolve(process.cwd(), p)
-const SLUGS = ['', 'poznaj-czlowieka', 'polityka-prywatnosci']
+const SLUGS = ['', 'polityka-prywatnosci', 'w-drodze']
 
 const renderRegion = (page: PageDocument, region: string, edit?: CmsEditContext) => {
   const app = createSSRApp({
@@ -34,7 +34,7 @@ const renderRegion = (page: PageDocument, region: string, edit?: CmsEditContext)
 }
 
 describe('CMS: content/published.json', () => {
-  it('contains exactly the three pages of the site', () => {
+  it('contains exactly the published pages of the site', () => {
     expect(Object.keys(site.pages).sort()).toEqual([...SLUGS].sort())
   })
 
@@ -58,12 +58,12 @@ describe('CMS: content/published.json', () => {
     expect(stableJson(site)).toBe(readFileSync(root('content/published.json'), 'utf8'))
   })
 
-  it('keeps the hero and the closing fixed and the workshop sections reorderable', () => {
+  it('keeps the first and the last screen fixed and the scenes reorderable', () => {
     const { blocks } = siteSchema
-    expect(blocks['workshop-hero']!.restrictions).toMatchObject({ movable: false, removable: false })
-    expect(blocks['workshop-closing']!.restrictions).toMatchObject({ movable: false, removable: false })
-    expect(blocks['workshop-program']!.restrictions.movable).toBe(true)
-    expect(blocks['workshop-program']!.region).toBe('main')
+    expect(blocks['film-hero']!.restrictions).toMatchObject({ movable: false, removable: false })
+    expect(blocks['country-list']!.restrictions).toMatchObject({ movable: false, removable: false })
+    expect(blocks['film-scene']!.restrictions).toMatchObject({ movable: true, removable: true, duplicable: true })
+    expect(blocks['film-scene']!.region).toBe('scenes')
   })
 })
 
@@ -98,32 +98,32 @@ describe('CMS: block registry and renderer', () => {
   })
 
   it('skips hidden blocks and adds visibility classes only when set', async () => {
-    const page = structuredClone(site.pages['poznaj-czlowieka']!)
-    page.blocks.find(b => b.type === 'workshop-program')!.hidden = true
-    page.blocks.find(b => b.type === 'workshop-about')!.visibility = { desktop: true, mobile: false }
-    const html = await renderRegion(page, 'main')
+    const page = structuredClone(site.pages['']!)
+    page.blocks.find(b => b.id === 'scene-droga')!.hidden = true
+    page.blocks.find(b => b.id === 'scene-malpa')!.visibility = { desktop: true, mobile: false }
+    const html = await renderRegion(page, 'scenes')
     expect(html.split('block-stub').length - 1).toBe(7)
     expect(html).toContain('class="block-stub cms-hide-mobile"')
     expect(html.match(/cms-hide/g)).toHaveLength(1)
 
-    const plain = await renderRegion(site.pages['poznaj-czlowieka']!, 'main')
+    const plain = await renderRegion(site.pages['']!, 'scenes')
     expect(plain).not.toContain('cms-hide')
     expect(plain).not.toContain('data-cms')
   })
 
   it('renders hidden blocks in the editor only when it asks for them', async () => {
-    const page = structuredClone(site.pages['poznaj-czlowieka']!)
-    page.blocks.find(b => b.type === 'workshop-program')!.hidden = true
+    const page = structuredClone(site.pages['']!)
+    page.blocks.find(b => b.id === 'scene-droga')!.hidden = true
     const edit: CmsEditContext = { page: ref(page), site: ref(site), showHidden: ref(true) }
-    const html = await renderRegion(page, 'main', edit)
+    const html = await renderRegion(page, 'scenes', edit)
     expect(html.split('block-stub').length - 1).toBe(8)
   })
 
-  it('produces the same head tags as before the CMS', () => {
-    const workshop = seoHead(site.pages['poznaj-czlowieka']!.seo, 'website')
-    expect(workshop.title).toBe('Poznaj Człowieka | Damian Dobroliński')
-    expect(workshop.link).toEqual([{ rel: 'canonical', href: 'https://dobrolinski.pl/poznaj-czlowieka' }])
-    expect(workshop.meta).toContainEqual({ property: 'og:image:alt', content: expect.stringContaining('POZNAJ CZŁOWIEKA') })
+  it('builds head tags from the page SEO', () => {
+    const film = seoHead(site.pages['w-drodze']!.seo, 'website')
+    expect(film.title).toBe('W drodze | Damian Dobroliński')
+    expect(film.link).toEqual([{ rel: 'canonical', href: 'https://dobrolinski.pl/w-drodze' }])
+    expect(film.meta).toContainEqual({ property: 'og:image:alt', content: expect.stringContaining('Wietnam') })
     const privacy = seoHead(site.pages['polityka-prywatnosci']!.seo, 'website')
     expect(privacy.meta.map(m => 'name' in m ? m.name : m.property)).toEqual(['description', 'og:type', 'og:title', 'og:description', 'og:url'])
   })
@@ -139,11 +139,11 @@ describe('CMS: v-cms directive', () => {
   const tree = (edit: CmsEditContext | null, child = Field) => ({
     setup() {
       if (edit) provide(CMS_EDIT_CONTEXT, edit)
-      provide(CMS_BLOCK_SCOPE, { id: 'hero', type: 'workshop-hero', globalRef: undefined })
+      provide(CMS_BLOCK_SCOPE, { id: 'hero', type: 'film-hero', globalRef: undefined })
       return () => h(child)
     },
   })
-  const edit = (): CmsEditContext => ({ page: ref(site.pages['poznaj-czlowieka']!), site: ref(site) })
+  const edit = (): CmsEditContext => ({ page: ref(site.pages['']!), site: ref(site) })
 
   it('renders no attributes in public mode (SSR and client)', async () => {
     expect(await renderToString(createSSRApp(tree(null)))).toBe('<p class="lead">tekst</p>')
@@ -209,7 +209,7 @@ describe('CMS: cms-pull', () => {
     const blocked = 'Fraza Zakazana 123'
     expect(validateSite(site, [blocked])).toEqual([])
     const withPhrase = structuredClone(site)
-    ;(withPhrase.globals.workshop as { title: string }).title = 'Tytuł frazazakazana\u00a0123'
+    ;(withPhrase.globals.site as { name: string }).name = 'Tytuł frazazakazana\u00a0123'
     expect(validateSite(withPhrase, [blocked])).toContain('treść zawiera frazę zablokowaną (CMS_BLOCKED_TEXT)')
     expect(validateSite(withPhrase, [])).toEqual([])
     const missing = structuredClone(site)
@@ -239,7 +239,7 @@ describe('CMS: ebook „Na końcu jest człowiek” (szkic, nieopublikowany)', (
 
   it('is not published: no prerender route and the sitemap stays as before', () => {
     expect(Object.hasOwn(site.pages, 'na-koncu-jest-czlowiek')).toBe(false)
-    expect(publicRoutes(site)).toEqual(['/', '/poznaj-czlowieka', '/polityka-prywatnosci'])
+    expect(publicRoutes(site)).toEqual(['/', '/polityka-prywatnosci', '/w-drodze'])
     expect(isUnpublishedRoute(site, '/na-koncu-jest-czlowiek')).toBe(true)
     expect(sitemapXml(sitemapRoutes(site))).toBe(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -247,10 +247,10 @@ describe('CMS: ebook „Na końcu jest człowiek” (szkic, nieopublikowany)', (
     <loc>https://dobrolinski.pl/</loc>
   </url>
   <url>
-    <loc>https://dobrolinski.pl/poznaj-czlowieka</loc>
+    <loc>https://dobrolinski.pl/polityka-prywatnosci</loc>
   </url>
   <url>
-    <loc>https://dobrolinski.pl/polityka-prywatnosci</loc>
+    <loc>https://dobrolinski.pl/w-drodze</loc>
   </url>
 </urlset>
 `)
@@ -258,7 +258,7 @@ describe('CMS: ebook „Na końcu jest człowiek” (szkic, nieopublikowany)', (
 
   it('gets a prerender route and a sitemap entry once published', () => {
     const withEbook = { ...site, pages: { ...site.pages, 'na-koncu-jest-czlowiek': draft } }
-    expect(publicRoutes(withEbook)).toEqual(['/', '/poznaj-czlowieka', '/polityka-prywatnosci', '/na-koncu-jest-czlowiek'])
+    expect(publicRoutes(withEbook)).toEqual(['/', '/polityka-prywatnosci', '/na-koncu-jest-czlowiek', '/w-drodze'])
     expect(isUnpublishedRoute(withEbook, '/na-koncu-jest-czlowiek')).toBe(false)
     expect(sitemapXml(sitemapRoutes(withEbook))).toContain('<loc>https://dobrolinski.pl/na-koncu-jest-czlowiek</loc>')
   })
@@ -269,11 +269,11 @@ describe('CMS: trasy stron dodanych w panelu (catch-all)', () => {
   const withPages = { ...site, pages: { ...site.pages, zeta: page('zeta'), alfa: page('alfa'), ukryta: page('ukryta', true) } }
 
   it('every published page gets a prerender route, after the fixed ones, sorted by slug', () => {
-    expect(publicRoutes(withPages)).toEqual(['/', '/poznaj-czlowieka', '/polityka-prywatnosci', '/alfa', '/ukryta', '/zeta'])
+    expect(publicRoutes(withPages)).toEqual(['/', '/polityka-prywatnosci', '/alfa', '/ukryta', '/w-drodze', '/zeta'])
   })
 
   it('the sitemap lists published pages without the noindex ones', () => {
-    expect(sitemapRoutes(withPages)).toEqual(['/', '/poznaj-czlowieka', '/polityka-prywatnosci', '/alfa', '/zeta'])
+    expect(sitemapRoutes(withPages)).toEqual(['/', '/polityka-prywatnosci', '/alfa', '/w-drodze', '/zeta'])
     const xml = sitemapXml(sitemapRoutes(withPages))
     expect(xml).toContain('<loc>https://dobrolinski.pl/alfa</loc>')
     expect(xml).not.toContain('ukryta')
@@ -281,7 +281,7 @@ describe('CMS: trasy stron dodanych w panelu (catch-all)', () => {
 
   it('prerender skips crawled links to unpublished pages, keeps files and published pages', () => {
     for (const path of ['/nieznana', '/nieznana/', '/a/b', '/nieznana?x=1']) expect(isUnpublishedRoute(withPages, path), path).toBe(true)
-    for (const path of ['/', '/alfa', '/alfa/', '/alfa#x', '/poznaj-czlowieka', '/sitemap.xml', '/200.html', '/_nuxt/x.js', '/og-home.png']) {
+    for (const path of ['/', '/alfa', '/alfa/', '/alfa#x', '/w-drodze', '/sitemap.xml', '/200.html', '/_nuxt/x.js', '/og-home.png']) {
       expect(isUnpublishedRoute(withPages, path), path).toBe(false)
     }
   })
@@ -291,6 +291,6 @@ describe('CMS: trasy stron dodanych w panelu (catch-all)', () => {
     expect(source).toContain('parts.length === 1')
     expect(source).toContain('hasPublishedPage(slug)')
     expect(source).toContain('statusCode: 404')
-    expect(readdirSync(root('app/pages')).filter(f => f.endsWith('.vue')).sort()).toEqual(['[...slug].vue', 'index.vue', 'polityka-prywatnosci.vue', 'poznaj-czlowieka.vue'])
+    expect(readdirSync(root('app/pages')).filter(f => f.endsWith('.vue')).sort()).toEqual(['[...slug].vue', 'index.vue', 'polityka-prywatnosci.vue'])
   })
 })

@@ -43,7 +43,7 @@ describe('countComponentUsages', () => {
     const pages = [
       page('p1', { blocks: [{ id: 'a', type: 'global', ref: 'stopka', props: {} }, { id: 'b', type: 'global', ref: 'cmp_2', props: {} }] }, { blocks: [{ id: 'a', type: 'global', ref: 'stopka', props: {} }] }),
       page('p2', { blocks: [] }, { blocks: [{ id: 'z', type: 'global', ref: 'cmp_1', props: {} }] }),
-      page('p3', { blocks: [{ id: 'q', type: 'current-project', props: {} }] }),
+      page('p3', { blocks: [{ id: 'q', type: 'film-scene', props: {} }] }),
     ]
     const usage = countComponentUsages(components, pages)
     expect(usage.cmp_1!.pages.map(p => p.id)).toEqual(['p1', 'p2'])
@@ -52,13 +52,12 @@ describe('countComponentUsages', () => {
     expect(usage.cmp_3).toEqual({ pages: [], instances: 0 })
   })
 
-  it('na treści opublikowanej: back-link na dwóch stronach, stopka i kontakt na głównej', () => {
+  it('na treści opublikowanej: back-link w polityce, stopka na głównej i przy filmie', () => {
     const pages = Object.entries(site.pages).map(([slug, doc]) => page(slug || 'home', doc, doc))
     const components = Object.keys(site.components).map(slug => ({ id: slug, slug }))
     const usage = countComponentUsages(components, pages)
-    expect(usage['back-link']!.pages).toHaveLength(2)
-    expect(usage['site-footer']!.pages.map(p => p.id)).toContain('home')
-    expect(usage['contact-links']!.pages.map(p => p.id)).toEqual(['home'])
+    expect(usage['back-link']!.pages.map(p => p.id)).toEqual(['polityka-prywatnosci'])
+    expect(usage['site-footer']!.pages.map(p => p.id).sort()).toEqual(['home', 'w-drodze'])
   })
 
   it('cleanExposed: tylko istniejące pola, w kolejności definicji', () => {
