@@ -97,7 +97,7 @@ describe('[blokowane] tokeny CSS i prototype pollution', () => {
   })
 
   it('JSON z kluczem __proto__ w props bloku odrzucony walidacją', () => {
-    const doc = JSON.parse('{"title":"G","slug":"","layout":"home","seo":{"title":"G"},"blocks":[{"id":"c","type":"current-project","props":{"__proto__":{"x":1}}}]}')
+    const doc = JSON.parse('{"title":"G","slug":"","layout":"home","seo":{"title":"G"},"blocks":[{"id":"c","type":"film-scene","props":{"__proto__":{"x":1}}}]}')
     expect(validateEntityData('page', doc, siteSchema, { slug: '' }).length).toBeGreaterThan(0)
   })
 })

@@ -15,7 +15,7 @@ describe('adresy nowych stron', () => {
     expect(pageSlugProblem('')).toBe('empty')
     expect(pageSlugProblem('a'.repeat(65))).toBe('too_long')
     for (const bad of ['a/b', 'Nowa', 'a--b', '-a', 'a-', 'ą', 'a b', 'a.html']) expect(pageSlugProblem(bad), bad).toBe('format')
-    for (const reserved of ['admin', 'api', 'media', 'oferta', 'workshop', '200', '404', 'index']) expect(pageSlugProblem(reserved)).toBe('reserved')
+    for (const reserved of ['admin', 'api', 'media', 'oferta', 'wideo', 'poznaj-czlowieka', '200', '404', 'index']) expect(pageSlugProblem(reserved)).toBe('reserved')
   })
 
   it('domyślne SEO: tytuł z marką, kanoniczny adres, pusty opis', () => {

@@ -3,10 +3,7 @@
  * dostępy w app/content i testy. Jedno miejsce na formaty, które wcześniej były stałymi w kodzie.
  */
 import { isSafeUrl } from '@demrise/cms-core'
-import type { SiteGlobal, WorkshopGlobal } from './types'
-
-/** „01 / POZNAJ CZŁOWIEKA” */
-export const projectIndex = (workshop: Pick<WorkshopGlobal, 'number' | 'name'>) => `${workshop.number} / ${workshop.name}`
+import type { SiteGlobal } from './types'
 
 export const mailHref = (email: string, subject?: string) =>
   subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`
@@ -19,7 +16,7 @@ export const personSchema = (site: SiteGlobal) => ({
   'url': site.url,
   'email': `mailto:${site.email}`,
   'telephone': site.telephone,
-  'knowsAbout': site.areas.map(area => area.label),
+  'sameAs': [site.instagram],
 })
 
 export type LinkSegment = string | { href: string, label: string }

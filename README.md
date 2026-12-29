@@ -22,12 +22,12 @@ Statyczny rezultat powstaje w `.output/public`.
 
 ## Struktura
 
-- `app/pages/` — `/` (strona główna) i `/poznaj-czlowieka` (warsztat)
-- `app/components/` — elementy strony głównej i sekcje warsztatu
+- `app/pages/` — `/` (strona główna), `/polityka-prywatnosci`; pozostałe adresy, w tym `/w-drodze` (film), obsługuje `[...slug].vue` z treści CMS
+- `app/components/` — sceny strony głównej, film z rozdziałami, polityka
 - `app/composables/` — myśli i obszary, światło kursora, wejście sekcji, zgoda
 - `app/content/site.ts` — treści strony głównej i Schema.org
-- `app/content/workshop.ts` — treści, SEO, adres i dane produktu warsztatu POZNAJ CZŁOWIEKA (cena regularna)
-- `app/content/workshop-offer.ts` — układ 6-stronicowej oferty PDF (bez ceny pilotażowej: repo jest publiczne)
+- `public/wideo/` — filmy i klatki startowe (wideo ze znacznikami koloru bt709, bez dźwięku)
+- `public/poznaj-czlowieka.html` — przekierowanie starego adresu warsztatu na główną
 - `app/assets/css/` — baza, interfejs, ruch i responsywność
 - `public/` — favicon, Open Graph, robots, sitemap i CNAME
 - `legacy/index.v0.html` — zachowany oryginał wizualny
@@ -37,7 +37,7 @@ Dokładne granice modułów opisuje `MODULE_MAP.md`.
 
 ## Dostępność
 
-Obszary są prawdziwymi przyciskami i działają z klawiaturą oraz dotykiem. Ze strony warsztatu wraca się linkiem „Wróć”, imieniem w pasku albo klawiszem `Escape`. Zmiany myśli są komunikowane przez `aria-live`, fokus pozostaje widoczny, a `prefers-reduced-motion` wyłącza intro i skraca pozostały ruch.
+Gra tylko film, który jest na ekranie; wszystko zatrzymuje przycisk „Zatrzymaj” w nagłówku, a przy `prefers-reduced-motion` nic nie rusza samo. `/w-drodze#tajlandia` zaczyna film od rozdziału Tajlandia. Podgląd buildu: `npx nuxt generate`, potem `node scripts/podglad.mjs`.
 
 ## Publikacja
 
@@ -65,17 +65,17 @@ Wartości atrybutów:
 
 | `data-track` | `data-track-place` | Element |
 |---|---|---|
-| `open_project` | — | blok „Teraz / 01 / POZNAJ CZŁOWIEKA” na głównej |
-| `workshop_cta` | `hero`, `closing` | „Porozmawiajmy…” na stronie warsztatu (mailto) |
-| `email_click` | `home`, `workshop-topbar`, `workshop-closing` | kliknięcie adresu e-mail |
-| `phone_click` | `home`, `workshop-topbar` | kliknięcie numeru telefonu |
-| `back_home` | `back`, `brand` | powrót z warsztatu na główną |
+| `film_open` | `hero`, `scene` | „Zobacz film” |
+| `instagram_click` | `home` | Instagram na końcu strony |
+| `email_click` | `home` | kliknięcie adresu e-mail |
+| `phone_click` | `home` | kliknięcie numeru telefonu |
+| `back_home` | `back` | powrót z polityki na główną |
 
 Wartość `data-track` jest jednocześnie proponowaną nazwą zdarzenia GA4.
 
 ## Adresy i build
 
-`nuxt generate` prerenderuje `/` i `/poznaj-czlowieka` jako `index.html` i `poznaj-czlowieka.html` (`autoSubfolderIndex: false`, bez osobnych `_payload.json`), więc GitHub Pages serwuje `/poznaj-czlowieka` bez przekierowania na ukośnik. Nowy adres dopisz też do `public/sitemap.xml`; test pilnuje obu obecnych.
+`nuxt generate` prerenderuje `/` i `/w-drodze` jako `index.html` i `w-drodze.html` (`autoSubfolderIndex: false`, bez osobnych `_payload.json`), więc GitHub Pages serwuje `/w-drodze` bez przekierowania na ukośnik. Nowy adres dopisz też do `public/sitemap.xml`; test pilnuje obu obecnych.
 
 ## Bezpieczeństwo linków
 

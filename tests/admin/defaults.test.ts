@@ -67,11 +67,11 @@ describe('newBlockProps ze wzoru', () => {
   }
 
   it('pierwsze źródło z blokiem tego typu wygrywa (robocza przed opublikowaną)', () => {
-    const def = siteSchema.blocks['current-project']!
-    const draft: BlockInstance[] = [{ id: 'b1', type: 'current-project', props: { label: 'Robocza', lead: '' } }]
-    const pub: BlockInstance[] = [{ id: 'b1', type: 'current-project', props: { label: 'Opublikowana', lead: '' } }]
-    expect(newBlockProps(def, [draft, pub]).label).toBe('Robocza')
-    expect(newBlockProps(def, [[], pub]).label).toBe('Opublikowana')
-    expect(newBlockProps(def, [null, undefined]).label).toBe('')
+    const def = siteSchema.blocks['film-scene']!
+    const draft: BlockInstance[] = [{ id: 'b1', type: 'film-scene', props: { country: 'Robocza' } }]
+    const pub: BlockInstance[] = [{ id: 'b1', type: 'film-scene', props: { country: 'Opublikowana' } }]
+    expect(newBlockProps(def, [draft, pub]).country).toBe('Robocza')
+    expect(newBlockProps(def, [[], pub]).country).toBe('Opublikowana')
+    expect(newBlockProps(def, [null, undefined]).cta).toBe('')
   })
 })
