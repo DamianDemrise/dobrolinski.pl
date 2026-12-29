@@ -10,11 +10,11 @@ const { paused, toggle } = useFilmPlayback(root)
 
 // Po wejściu wprost na /#panstwa trasa dostaje kotwicę dopiero po zamontowaniu strony.
 const { currentRoute } = useRouter()
-const showCountries = () => {
-  if (currentRoute.value.hash === '#panstwa') document.getElementById('panstwa')?.scrollIntoView()
+const onHash = () => {
+  if (currentRoute.value.hash === COUNTRIES_HASH) showCountries()
 }
-watch(() => currentRoute.value.hash, showCountries)
-onMounted(showCountries)
+watch(() => currentRoute.value.hash, onHash)
+onMounted(onHash)
 </script>
 
 <template>

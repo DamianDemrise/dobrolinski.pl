@@ -314,7 +314,7 @@
                     "_id": "podstawy-3",
                     "items": [
                       "w formularzu „Wyślij mi ebook” na stronie /na-koncu-jest-czlowiek podaje wyłącznie adres e-mail,",
-                      "pisząc wiadomość e-mail podaje adres e-mail, treść wiadomości i dane, które sam w niej umieści."
+                      "pisząc wiadomość e-mail, podaje adres e-mail, treść wiadomości i dane, które sam w niej umieści."
                     ],
                     "kind": "list"
                   },
@@ -662,9 +662,10 @@
               "src": "/wideo/kanion.jpg",
               "width": 1280
             },
+            "published": "2026-12-29",
             "title": "W drodze",
             "video": "/wideo/w-drodze.mp4",
-            "videoMobile": ""
+            "videoMobile": "/wideo/w-drodze-tel.mp4"
           },
           "type": "film-player"
         },
@@ -678,7 +679,7 @@
       "layout": "film",
       "seo": {
         "canonical": "https://dobrolinski.pl/w-drodze",
-        "description": "Filmy z podróży Damiana Dobrolińskiego: Wietnam, Tajlandia, Kambodża, Hongkong i Egipt.",
+        "description": "Krótki film z podróży w pięciu rozdziałach: Wietnam, Tajlandia, Kambodża, Hongkong i Egipt.",
         "noindex": false,
         "ogDescription": "Wietnam, Tajlandia, Kambodża, Hongkong, Egipt",
         "ogImage": "https://dobrolinski.pl/og-home.jpg",

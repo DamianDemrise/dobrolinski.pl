@@ -6,8 +6,7 @@ defineEmits<{ toggle: [] }>()
 
 const globals = useCmsGlobals()
 
-// Ten sam adres z # drugi raz nie zmienia trasy, więc przewijamy też ręcznie.
-const showCountries = () => document.getElementById('panstwa')?.scrollIntoView()
+// Ten sam adres z # drugi raz nie zmienia trasy, więc przewijamy też ręcznie (showCountries).
 </script>
 
 <template>

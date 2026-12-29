@@ -24,6 +24,8 @@ useRouter().afterEach((_to, from) => {
 })
 
 const focusActiveView = () => {
+  // Wejście z Menu: fokus na liście państw, nie na początku strony.
+  if (currentRoute.value.hash === COUNTRIES_HASH && document.getElementById(COUNTRIES_HASH.slice(1))) return showCountries()
   document.querySelector<HTMLElement>('.view')?.focus({ preventScroll: true })
 }
 </script>

@@ -37,8 +37,17 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.7rem var(--film-x);
-  background: linear-gradient(rgba(0, 0, 0, 0.55), transparent);
   font-weight: 600;
+}
+
+/* Przyciemnienie pod nagłówkiem sięga niżej niż on sam: biały tekst czytelny na jasnym niebie. */
+.film-header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -3rem;
+  background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.5) 45%, transparent);
+  content: '';
+  pointer-events: none;
 }
 
 .film-header__actions {
@@ -126,6 +135,10 @@
 }
 
 /* Koniec strony: państwa i kontakt. */
+
+.film-countries:focus {
+  outline: none;
+}
 
 .film-countries {
   display: flex;

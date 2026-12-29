@@ -62,6 +62,7 @@ export const blocks = {
 
   'film-player': block('film-player', 'Film z rozdziałami', [
     text('title', 'Tytuł filmu', { required: true, maxLength: 60 }),
+    { key: 'published', label: 'Data publikacji (RRRR-MM-DD)', type: 'text', level: 'advanced', maxLength: 10 },
     ...media,
     list('chapters', 'Rozdziały', 'Rozdział', [
       text('name', 'Państwo', { maxLength: 40 }),

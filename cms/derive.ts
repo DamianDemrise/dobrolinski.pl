@@ -3,7 +3,8 @@
  * dostępy w app/content i testy. Jedno miejsce na formaty, które wcześniej były stałymi w kodzie.
  */
 import { isSafeUrl } from '@demrise/cms-core'
-import type { SiteGlobal } from './types'
+import type { PageDocument } from '@demrise/cms-core'
+import type { FilmPlayerProps, SiteGlobal } from './types'
 
 export const mailHref = (email: string, subject?: string) =>
   subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`
@@ -18,6 +19,20 @@ export const personSchema = (site: SiteGlobal) => ({
   'telephone': site.telephone,
   'sameAs': [site.instagram],
 })
+
+/** Schema.org VideoObject strony z filmem; bez daty publikacji Google go nie przyjmie, więc wtedy brak. */
+export function videoSchema(film: FilmPlayerProps, seo: Pick<PageDocument['seo'], 'canonical' | 'description'>) {
+  if (!film.published || !film.poster || !film.video) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    'name': film.title,
+    'description': seo.description,
+    'thumbnailUrl': new URL(film.poster.src, seo.canonical).href,
+    'uploadDate': film.published,
+    'contentUrl': new URL(film.video, seo.canonical).href,
+  }
+}
 
 export type LinkSegment = string | { href: string, label: string }
 

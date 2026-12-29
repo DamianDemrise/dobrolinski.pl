@@ -10,7 +10,7 @@ const site = computed(() => globals.value.site)
 </script>
 
 <template>
-  <section id="panstwa" class="film-countries" :aria-label="data.label">
+  <section id="panstwa" class="film-countries" tabindex="-1" :aria-label="data.label">
     <ul class="film-countries__list">
       <li v-for="(item, i) in data.items" :key="item._id">
         <NuxtLink v-if="item.href" v-cms="`items.${i}.name`" :to="item.href">{{ item.name }}</NuxtLink>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { FilmMedia } from '~~/cms/types'
 
-defineProps<{ media: FilmMedia, first?: boolean }>()
+defineProps<{ media: FilmMedia, first?: boolean, label?: string }>()
 </script>
 
 <template>
@@ -13,7 +13,8 @@ defineProps<{ media: FilmMedia, first?: boolean }>()
     muted
     loop
     playsinline
-    aria-hidden="true"
+    :aria-hidden="label ? undefined : true"
+    :aria-label="label"
   >
     <source v-if="media.videoMobile" :src="media.videoMobile" media="(max-width: 640px)" type="video/mp4">
     <source v-if="media.video" :src="media.video" type="video/mp4">

@@ -13,32 +13,45 @@ const duration = ref(0)
 const play = inject(FILM_PLAY, () => {})
 const progress = computed(() => chapterProgress(props.data.chapters.map(chapter => chapter.start), time.value, duration.value))
 
+const label = computed(() => `Film bez dźwięku: ${props.data.chapters.map(chapter => chapter.name).join(', ')}`)
+
 let video: HTMLVideoElement | null = null
 let frame: number | undefined
 
-const tick = () => {
-  if (video) {
-    time.value = video.currentTime
-    if (Number.isFinite(video.duration)) duration.value = video.duration
-  }
-  frame = requestAnimationFrame(tick)
+const update = () => {
+  if (!video) return
+  time.value = video.currentTime
+  if (Number.isFinite(video.duration)) duration.value = video.duration
 }
 
-const seek = (start: number) => {
+/** Pasek postępu liczy się co klatkę tylko wtedy, gdy film gra. */
+const tick = () => {
+  if (frame !== undefined) cancelAnimationFrame(frame)
+  update()
+  frame = video && !video.paused ? requestAnimationFrame(tick) : undefined
+}
+
+const moveTo = (start: number) => {
   if (!video) return
   video.currentTime = start + 0.05
   root.value?.scrollIntoView()
+}
+
+/** Wybór rozdziału przyciskiem: zawsze odtwarza. */
+const seek = (start: number) => {
+  moveTo(start)
   play()
 }
 
 /**
  * Państwo w adresie (/w-drodze#tajlandia) zaczyna film od jego rozdziału. Przyciski celowo bez id:
- * inaczej przeglądarka sama przewinęłaby stronę do paska rozdziałów.
+ * inaczej przeglądarka sama przewinęłaby stronę do paska rozdziałów. Sam adres nie wznawia
+ * zatrzymanego filmu, więc ograniczenie ruchu w systemie zostaje uszanowane.
  */
 const openChapter = (hash: string) => {
   const chapter = props.data.chapters.find(item => item.slug === hash.slice(1))
   if (!video || !chapter) return
-  const start = () => seek(chapter.start)
+  const start = () => moveTo(chapter.start)
   if (video.readyState) start()
   else video.addEventListener('loadedmetadata', start, { once: true })
 }
@@ -50,6 +63,7 @@ watch(() => currentRoute.value.hash, openChapter)
 onMounted(() => {
   video = root.value?.querySelector('video') ?? null
   if (!video) return
+  for (const event of ['play', 'seeked', 'loadedmetadata']) video.addEventListener(event, tick)
   tick()
   openChapter(currentRoute.value.hash)
 })
@@ -60,7 +74,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="film-frame film-frame--player">
-    <FilmVideo :media="data" first />
+    <FilmVideo :media="data" :label="label" first />
     <div class="film-caption">
       <h1 id="film-title" v-cms="'title'">{{ data.title }}</h1>
     </div>
