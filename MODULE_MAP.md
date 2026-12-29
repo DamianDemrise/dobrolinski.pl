@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | Strony i przejścia | `app.vue` (`NuxtPage`), `pages/*.vue` → `app/cms/CmsPageView.ts` (layout wg `page.layout`) | routing Nuxt, `useCmsPage(slug)` | `content/published.json` | `motion.css` (`.view-*`) | `cms.test.ts` + `scripts/regression-html.mjs` |
 | Strona główna | `HomeView.vue` (obszary `scenes`, `footer`), bloki `FilmHero.vue`, `FilmScene.vue`, `CountryList.vue`, `SiteFooter.vue`; `FilmHeader.vue`, `FilmVideo.vue` | `useFilmPlayback.ts` | `content/published.json`, pliki w `public/wideo/` | `film.css` | `site-content.test.ts` |
-| Film `/w-drodze` | `FilmPageView.vue` (obszary `player`, `footer`), blok `FilmPlayer.vue` | `useFilmPlayback.ts`, `utils/chapters.ts`, `utils/filmPlay.ts` | blok `film-player` (rozdziały: `start` w sekundach) | `film.css` | `site-content.test.ts` |
+| Film `/w-drodze` | `FilmPageView.vue` (obszary `player`, `footer`), blok `FilmPlayer.vue` | `useFilmPlayback.ts`, `utils/countries.ts` (Menu), `utils/chapters.ts`, `utils/filmPlay.ts` | blok `film-player` (rozdziały: `start` w sekundach) | `film.css` | `site-content.test.ts` |
 | Powrót na główną | `BackLink.vue` | `NuxtLink` | komponent `back-link` | `workshop.css` | `cms.test.ts` |
 | Światło kursora | `app.vue` | `usePointerLight.ts` | — | `base.css` | weryfikacja DOM/manualna |
 | Intro | `IntroReveal.vue` | CSS animation | — | `motion.css` | reduced-motion/manualna |

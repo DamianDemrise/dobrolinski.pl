@@ -51,6 +51,8 @@ export interface FilmSceneProps extends FilmMedia { country: string, cta: string
 export interface CountryListProps { label: string, items: (ListItem & { name: string, href: string })[] }
 export interface FilmPlayerProps extends FilmMedia {
   title: string
+  /** Data publikacji filmu (RRRR-MM-DD), dla wyszukiwarek. */
+  published: string
   /** `start` w sekundach; `slug` to kotwica w adresie (/w-drodze#tajlandia). */
   chapters: (ListItem & { name: string, slug: string, start: number, image?: ImageValue })[]
 }

@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { videoSchema } from '../cms/derive'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { personSchema, publishedContent, siteContent } from '../app/content/site'
@@ -34,6 +35,18 @@ describe('site content', () => {
     const { items } = home.blocks.find(block => block.type === 'country-list')!.props as unknown as CountryListProps
     for (const href of [...scenes, ...items.map(item => item.href).filter(Boolean)]) expect(targets).toContain(href)
     expect(chapters.map(chapter => chapter.start)).toEqual([0, 6, 12, 18, 24])
+  })
+
+  it('describes the film for search engines', () => {
+    const player = film.blocks.find(block => block.type === 'film-player')!.props as unknown as FilmPlayerProps
+    expect(videoSchema(player, film.seo)).toMatchObject({
+      '@type': 'VideoObject',
+      'uploadDate': '2026-12-29',
+      'thumbnailUrl': 'https://dobrolinski.pl/wideo/kanion.jpg',
+      'contentUrl': 'https://dobrolinski.pl/wideo/w-drodze.mp4',
+    })
+    expect(videoSchema({ ...player, published: '' }, film.seo)).toBeNull()
+    expect(film.seo.description).not.toBe(home.seo.description)
   })
 
   it('tracks chapter progress', () => {

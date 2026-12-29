@@ -12,10 +12,18 @@ export function useFilmPlayback(root: Ref<HTMLElement | null>) {
   let watcher: IntersectionObserver | undefined
   let loader: IntersectionObserver | undefined
 
+  /**
+   * Przeglądarka odmówiła startu (np. iPhone w trybie oszczędzania energii): przycisk ma pokazać
+   * „Odtwórz”, żeby film ruszył po jednym dotknięciu. Przerwanie przez pause() to nie odmowa.
+   */
+  const onBlocked = (error: unknown) => {
+    if ((error as Error | undefined)?.name === 'NotAllowedError') paused.value = true
+  }
+
   const sync = () => {
     for (const video of videos) {
       if (paused.value || !visible.has(video)) video.pause()
-      else video.play().catch(() => {})
+      else video.play().catch(onBlocked)
     }
   }
 
